@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cours — Les Séismes</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0D1117;
+    --card: #161B22;
+    --orange: #FF6B35;
+    --red: #E74C3C;
+    --yellow: #F39C12;
+    --green: #2ECC71;
+    --blue: #3498DB;
+    --text: #E6EDF3;
+    --muted: #8B949E;
+    --border: #30363D;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 17px;
+    line-height: 1.7;
+  }
+
+/* NAV */
+nav {
+position: sticky; top: 0; z-index: 100;
+background: rgba(13,17,23,0.95);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid var(–border);
+padding: 12px 20px;
+display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+}
+nav span { font-family: ‘Fredoka One’, cursive; color: var(–orange); font-size: 1.1em; margin-right: 10px; }
+nav a {
+color: var(–muted); text-decoration: none; font-size: 0.9em; font-weight: 700;
+padding: 5px 12px; border-radius: 20px; transition: all .2s;
+}
+nav a:hover { background: rgba(255,107,53,0.15); color: var(–orange); }
+
+/* HERO */
+.hero {
+background: linear-gradient(135deg, #1a0a00, #2C0E0E 40%, #0D1117);
+padding: 80px 20px 90px;
+text-align: center;
+position: relative;
+overflow: hidden;
+}
+.hero::before {
+content: ‘’;
+position: absolute; inset: 0;
+background: radial-gradient(circle at 50% 100%, rgba(255,107,53,0.15) 0%, transparent 60%);
+}
+.hero-emoji { font-size: 80px; display: block; margin-bottom: 16px; animation: shake 3s infinite; }
+@keyframes shake {
+0%,100% { transform: rotate(0deg); }
+25% { transform: rotate(-4deg) scale(1.05); }
+75% { transform: rotate(4deg) scale(1.05); }
+}
+.hero h1 { font-family: ‘Fredoka One’, cursive; font-size: 3.5em; color: white; text-shadow: 0 0 40px rgba(255,107,53,0.5); }
+.hero p { font-size: 1.2em; color: rgba(255,255,255,0.7); margin-top: 12px; }
+.hero-badges { margin-top: 20px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.badge { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 20px; padding: 6px 16px; font-size: 0.85em; color: rgba(255,255,255,0.8); }
+
+/* MAIN */
+main { max-width: 860px; margin: 0 auto; padding: 40px 20px 80px; }
+
+/* SECTIONS */
+.chapitre {
+background: var(–card);
+border: 1px solid var(–border);
+border-radius: 20px;
+margin-bottom: 30px;
+overflow: hidden;
+}
+.chapitre-header {
+padding: 22px 28px;
+background: linear-gradient(90deg, rgba(255,107,53,0.15), transparent);
+border-bottom: 1px solid var(–border);
+display: flex; align-items: center; gap: 14px;
+}
+.chapitre-header .num {
+width: 40px; height: 40px; border-radius: 10px;
+background: var(–orange); color: white;
+font-family: ‘Fredoka One’, cursive; font-size: 1.3em;
+display: flex; align-items: center; justify-content: center;
+flex-shrink: 0;
+}
+.chapitre-header h2 { font-family: ‘Fredoka One’, cursive; font-size: 1.5em; color: white; }
+.chapitre-body { padding: 24px 28px; }
+
+p { margin-bottom: 14px; }
+
+/* DEFINITION BOX */
+.def-box {
+background: rgba(255,107,53,0.08);
+border-left: 4px solid var(–orange);
+border-radius: 0 12px 12px 0;
+padding: 14px 18px;
+margin: 14px 0;
+}
+.def-box strong { color: var(–orange); font-size: 1.05em; }
+
+/* INFO BOX */
+.info-box {
+background: rgba(52,152,219,0.1);
+border: 1px solid rgba(52,152,219,0.3);
+border-radius: 12px;
+padding: 14px 18px;
+margin: 14px 0;
+display: flex; gap: 12px; align-items: flex-start;
+}
+.info-box .icon { font-size: 1.5em; flex-shrink: 0; }
+
+/* WARNING BOX */
+.warn-box {
+background: rgba(231,76,60,0.1);
+border: 1px solid rgba(231,76,60,0.3);
+border-radius: 12px;
+padding: 14px 18px;
+margin: 14px 0;
+display: flex; gap: 12px; align-items: flex-start;
+}
+
+/* SCHEMA SVG */
+.schema-wrap {
+background: #0a0f18;
+border: 1px solid var(–border);
+border-radius: 16px;
+padding: 20px;
+margin: 20px 0;
+text-align: center;
+}
+.schema-wrap .schema-title { color: var(–muted); font-size: 0.85em; margin-bottom: 12px; }
+svg text { font-family: ‘Nunito’, sans-serif; }
+
+/* ACCORDION FAQ */
+.faq-item { border-bottom: 1px solid var(–border); }
+.faq-q {
+width: 100%; background: none; border: none; color: var(–text);
+padding: 16px 0; text-align: left; cursor: pointer;
+font-family: ‘Nunito’, sans-serif; font-size: 1em; font-weight: 700;
+display: flex; justify-content: space-between; align-items: center;
+transition: color .2s;
+}
+.faq-q:hover { color: var(–orange); }
+.faq-q .arrow { font-size: 1.2em; transition: transform .3s; }
+.faq-q.open .arrow { transform: rotate(180deg); }
+.faq-a { display: none; padding: 0 0 16px; color: rgba(230,237,243,0.8); }
+.faq-a.open { display: block; }
+
+/* RICHTER SCALE */
+.scale { margin: 20px 0; }
+.scale-row {
+display: flex; align-items: center; gap: 14px; margin-bottom: 10px;
+}
+.scale-num {
+width: 44px; height: 44px; border-radius: 10px; flex-shrink: 0;
+display: flex; align-items: center; justify-content: center;
+font-weight: 800; font-size: 1.1em; color: white;
+}
+.scale-bar { flex: 1; height: 20px; border-radius: 6px; position: relative; overflow: hidden; }
+.scale-bar-inner { height: 100%; border-radius: 6px; }
+.scale-label { min-width: 140px; font-size: 0.9em; color: var(–muted); }
+
+/* TIPS */
+.tips-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin: 16px 0; }
+.tip-card {
+background: rgba(255,255,255,0.04); border: 1px solid var(–border);
+border-radius: 14px; padding: 18px; text-align: center;
+}
+.tip-card .tip-emoji { font-size: 2.2em; margin-bottom: 8px; }
+.tip-card p { font-size: 0.9em; margin: 0; color: rgba(230,237,243,0.8); }
+
+/* RETENIR */
+.retenir {
+background: linear-gradient(135deg, rgba(255,107,53,0.1), rgba(231,76,60,0.1));
+border: 2px solid rgba(255,107,53,0.4);
+border-radius: 16px; padding: 24px 28px;
+margin-top: 30px;
+}
+.retenir h3 { font-family: ‘Fredoka One’, cursive; font-size: 1.4em; color: var(–orange); margin-bottom: 14px; }
+.retenir ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.retenir ul li::before { content: “⭐ “; }
+.retenir ul li { font-weight: 600; }
+</style>
+
+</head>
+<body>
+
+<nav>
+  <span>🌍 Les Séismes</span>
+  <a href="#part1">C'est quoi ?</a>
+  <a href="#part2">Comment ça marche ?</a>
+  <a href="#part3">Conséquences</a>
+  <a href="#part4">Se protéger</a>
+  <a href="#part5">Mesurer</a>
+</nav>
+
+<div class="hero">
+  <span class="hero-emoji">🌋</span>
+  <h1>Les Séismes</h1>
+  <p>Cours complet — 5ème • SVT / Sciences</p>
+  <div class="hero-badges">
+    <span class="badge">📖 Cours illustré</span>
+    <span class="badge">🗺️ Schémas</span>
+    <span class="badge">🔥 Explications simples</span>
+  </div>
+</div>
+
+<main>
+
+  <!-- PARTIE 1 -->
+
+  <div class="chapitre" id="part1">
+    <div class="chapitre-header">
+      <div class="num">1</div>
+      <h2>C'est quoi un séisme ?</h2>
+    </div>
+    <div class="chapitre-body">
+      <p>Un <strong>séisme</strong> (ou tremblement de terre) est un phénomène naturel qui fait vibrer le sol. Parfois on le sent à peine, parfois c'est très violent et destructeur.</p>
+
+```
+  <div class="def-box">
+    <strong>🔵 Définition :</strong><br>
+    Un séisme est une <strong>vibration brutale du sol</strong> causée par une rupture des roches en profondeur sous la Terre.
+  </div>
+
+  <p>La Terre est composée de grandes plaques rigides qui bougent très lentement (quelques centimètres par an). Quand ces plaques se heurtent, se séparent ou glissent l'une contre l'autre, elles créent des <strong>failles</strong> et provoquent des séismes.</p>
+
+  <div class="info-box">
+    <span class="icon">💡</span>
+    <div>Il se produit environ <strong>500 000 séismes</strong> par an dans le monde ! La plupart sont si faibles qu'on ne les ressent pas. Seulement 100 environ causent des dégâts.</div>
+  </div>
+
+  <div class="def-box">
+    <strong>🔵 Faille :</strong><br>
+    Une faille est une <strong>cassure dans les roches</strong> de la Terre. Les deux côtés de la faille peuvent se déplacer l'un par rapport à l'autre.
+  </div>
+</div>
+```
+
+  </div>
+
+  <!-- PARTIE 2 -->
+
+  <div class="chapitre" id="part2">
+    <div class="chapitre-header">
+      <div class="num">2</div>
+      <h2>Comment ça marche ? Le schéma</h2>
+    </div>
+    <div class="chapitre-body">
+      <p>Pour comprendre un séisme, il faut connaître 3 points importants :</p>
+
+```
+  <div class="def-box"><strong>🔴 Le foyer</strong> : endroit sous la Terre où le séisme se produit. Les roches cassent ici.</div>
+  <div class="def-box"><strong>🟡 L'épicentre</strong> : point à la surface de la Terre situé juste au-dessus du foyer. C'est là que les dégâts sont les plus graves.</div>
+  <div class="def-box"><strong>🔵 Les ondes sismiques</strong> : vibrations qui partent du foyer dans toutes les directions, comme des vagues dans l'eau.</div>
+
+  <div class="schema-wrap">
+    <p class="schema-title">📐 Schéma d'un séisme — à connaître par cœur !</p>
+    <svg viewBox="0 0 600 340" width="100%" style="max-width:580px">
+      <!-- Ciel -->
+      <rect x="0" y="0" width="600" height="340" fill="#0a0f18" rx="12"/>
+
+      <!-- Sol surface -->
+      <rect x="0" y="120" width="600" height="220" fill="#2C1810" rx="0"/>
+      <rect x="0" y="120" width="600" height="18" fill="#4A2C17"/>
+
+      <!-- Faille -->
+      <line x1="300" y1="138" x2="270" y2="290" stroke="#FF6B35" stroke-width="4" stroke-dasharray="8,4"/>
+      <!-- Flèches mouvement faille -->
+      <text x="215" y="200" fill="#FF6B35" font-size="22">←</text>
+      <text x="340" y="240" fill="#FF6B35" font-size="22">→</text>
+
+      <!-- Ondes sismiques -->
+      <ellipse cx="283" cy="250" rx="20" ry="10" fill="none" stroke="#F39C12" stroke-width="1.5" opacity="0.9"/>
+      <ellipse cx="283" cy="250" rx="45" ry="23" fill="none" stroke="#F39C12" stroke-width="1.5" opacity="0.7"/>
+      <ellipse cx="283" cy="250" rx="75" ry="38" fill="none" stroke="#F39C12" stroke-width="1.5" opacity="0.5"/>
+      <ellipse cx="283" cy="250" rx="110" ry="55" fill="none" stroke="#F39C12" stroke-width="1.5" opacity="0.3"/>
+
+      <!-- Foyer -->
+      <circle cx="283" cy="250" r="12" fill="#E74C3C"/>
+      <text x="245" y="283" fill="#E74C3C" font-size="14" font-weight="bold">🔴 FOYER</text>
+
+      <!-- Epicentre -->
+      <circle cx="283" cy="125" r="10" fill="#F39C12"/>
+      <line x1="283" y1="135" x2="283" y2="238" stroke="white" stroke-width="1" stroke-dasharray="4,4" opacity="0.4"/>
+      <text x="298" y="121" fill="#F39C12" font-size="14" font-weight="bold">⭐ ÉPICENTRE</text>
+
+      <!-- Surface labels -->
+      <text x="10" y="112" fill="#8B949E" font-size="12">Surface de la Terre</text>
+
+      <!-- Ondes label -->
+      <text x="380" y="175" fill="#F39C12" font-size="12">Ondes sismiques</text>
+      <line x1="370" y1="178" x2="340" y2="210" stroke="#F39C12" stroke-width="1" opacity="0.5"/>
+
+      <!-- Faille label -->
+      <text x="315" y="168" fill="#FF6B35" font-size="12">Faille</text>
+
+      <!-- Bâtiments en surface -->
+      <rect x="80" y="100" width="20" height="24" fill="#3498DB" opacity="0.7"/>
+      <polygon points="80,100 90,88 100,100" fill="#2980B9" opacity="0.7"/>
+      <rect x="120" y="104" width="16" height="20" fill="#3498DB" opacity="0.7"/>
+      <rect x="420" y="99" width="22" height="25" fill="#3498DB" opacity="0.7"/>
+      <polygon points="420,99 431,86 442,99" fill="#2980B9" opacity="0.7"/>
+
+      <!-- Dégâts près épicentre -->
+      <text x="240" y="80" fill="#E74C3C" font-size="20">💥</text>
+      <text x="248" y="67" fill="#E74C3C" font-size="11">Dégâts max</text>
+    </svg>
+  </div>
+
+  <div class="info-box">
+    <span class="icon">🧠</span>
+    <div><strong>Moyen mnémotechnique :</strong> Le <strong>foyer</strong> est en bas (sous la Terre) et l'<strong>épicentre</strong> est en haut (à la surface). "Épi" vient du grec et signifie "sur, au-dessus".</div>
+  </div>
+</div>
+```
+
+  </div>
+
+  <!-- PARTIE 3 -->
+
+  <div class="chapitre" id="part3">
+    <div class="chapitre-header">
+      <div class="num">3</div>
+      <h2>Les conséquences d'un séisme</h2>
+    </div>
+    <div class="chapitre-body">
+      <p>Un séisme peut avoir des conséquences très graves :</p>
+
+```
+  <div class="faq-item">
+    <button class="faq-q" onclick="toggleFaq(this)">🏚️ Effondrement de bâtiments <span class="arrow">▼</span></button>
+    <div class="faq-a">Les secousses font vibrer les murs et les fondations. Les bâtiments fragiles s'effondrent. Des personnes peuvent être blessées ou tuées.</div>
+  </div>
+  <div class="faq-item">
+    <button class="faq-q" onclick="toggleFaq(this)">🌊 Tsunamis <span class="arrow">▼</span></button>
+    <div class="faq-a">Un séisme sous l'océan peut créer un tsunami : une énorme vague qui arrive sur les côtes à très grande vitesse. Le tsunami de 2004 dans l'océan Indien a causé plus de 200 000 morts.</div>
+  </div>
+  <div class="faq-item">
+    <button class="faq-q" onclick="toggleFaq(this)">⛰️ Glissements de terrain <span class="arrow">▼</span></button>
+    <div class="faq-a">Les vibrations peuvent faire glisser les roches et la terre sur les pentes des montagnes, ce qui peut engloutir des villages entiers.</div>
+  </div>
+  <div class="faq-item">
+    <button class="faq-q" onclick="toggleFaq(this)">🔥 Incendies <span class="arrow">▼</span></button>
+    <div class="faq-a">Les tuyaux de gaz peuvent se casser et des incendies se déclenchent. En 1906, le tremblement de terre de San Francisco a causé un immense incendie qui a détruit une grande partie de la ville.</div>
+  </div>
+
+  <div class="warn-box" style="margin-top:16px">
+    <span class="icon">⚠️</span>
+    <div>Les zones les plus à risque sont les zones situées près des <strong>frontières de plaques tectoniques</strong> : le Japon, la Turquie, l'Italie, la Grèce, le Chili, la Californie...</div>
+  </div>
+</div>
+```
+
+  </div>
+
+  <!-- PARTIE 4 -->
+
+  <div class="chapitre" id="part4">
+    <div class="chapitre-header">
+      <div class="num">4</div>
+      <h2>Se protéger : les constructions parasismiques</h2>
+    </div>
+    <div class="chapitre-body">
+      <p>On ne peut pas empêcher un séisme, mais on peut <strong>réduire le risque</strong> pour les personnes.</p>
+
+```
+  <div class="def-box">
+    <strong>🔵 Construction parasismique :</strong><br>
+    Un bâtiment conçu spécialement pour <strong>résister aux vibrations d'un séisme</strong>. Il est plus solide et flexible pour ne pas s'effondrer.
+  </div>
+
+  <p>Les constructions parasismiques utilisent des techniques spéciales :</p>
+  <div class="tips-grid">
+    <div class="tip-card"><div class="tip-emoji">🪨</div><p>Des <strong>fondations profondes</strong> enfoncées dans le sol stable</p></div>
+    <div class="tip-card"><div class="tip-emoji">🔩</div><p>Des matériaux <strong>flexibles</strong> comme l'acier qui plient sans casser</p></div>
+    <div class="tip-card"><div class="tip-emoji">📐</div><p>Des <strong>formes géométriques</strong> qui résistent mieux aux vibrations</p></div>
+    <div class="tip-card"><div class="tip-emoji">🌐</div><p>Des <strong>amortisseurs</strong> sous les bâtiments qui absorbent les chocs</p></div>
+  </div>
+
+  <div class="info-box">
+    <span class="icon">🗾</span>
+    <div>Le <strong>Japon</strong> est le pays le plus avancé au monde en construction parasismique. Malgré de très nombreux séismes, les bâtiments japonais résistent très bien grâce à ces technologies.</div>
+  </div>
+
+  <p><strong>Les réflexes à avoir lors d'un séisme :</strong></p>
+  <div class="tips-grid">
+    <div class="tip-card"><div class="tip-emoji">🙇</div><p>Se mettre <strong>à l'abri sous une table</strong> solide</p></div>
+    <div class="tip-card"><div class="tip-emoji">🚪</div><p>Rester loin des <strong>fenêtres et des murs</strong></p></div>
+    <div class="tip-card"><div class="tip-emoji">🏃</div><p>Ne PAS courir à l'extérieur pendant les secousses</p></div>
+    <div class="tip-card"><div class="tip-emoji">🏖️</div><p>Sur la côte, <strong>monter en hauteur</strong> après un séisme (risque tsunami)</p></div>
+  </div>
+</div>
+```
+
+  </div>
+
+  <!-- PARTIE 5 -->
+
+  <div class="chapitre" id="part5">
+    <div class="chapitre-header">
+      <div class="num">5</div>
+      <h2>Mesurer un séisme : aléa et risque</h2>
+    </div>
+    <div class="chapitre-body">
+      <div class="def-box">
+        <strong>🔵 Magnitude :</strong><br>
+        Chiffre qui mesure <strong>l'énergie libérée</strong> par le séisme. Mesurée avec la célèbre <strong>échelle de Richter</strong>.
+      </div>
+
+```
+  <p>Voici ce que signifient les différentes magnitudes :</p>
+
+  <div class="scale">
+    <div class="scale-row">
+      <div class="scale-num" style="background:#3498DB">1-2</div>
+      <div class="scale-bar"><div class="scale-bar-inner" style="width:12%;background:#3498DB"></div></div>
+      <div class="scale-label">Non ressenti</div>
+    </div>
+    <div class="scale-row">
+      <div class="scale-num" style="background:#2ECC71">3-4</div>
+      <div class="scale-bar"><div class="scale-bar-inner" style="width:30%;background:#2ECC71"></div></div>
+      <div class="scale-label">Léger, ressenti</div>
+    </div>
+    <div class="scale-row">
+      <div class="scale-num" style="background:#F39C12">5</div>
+      <div class="scale-bar"><div class="scale-bar-inner" style="width:50%;background:#F39C12"></div></div>
+      <div class="scale-label">Dégâts possibles</div>
+    </div>
+    <div class="scale-row">
+      <div class="scale-num" style="background:#E67E22">6</div>
+      <div class="scale-bar"><div class="scale-bar-inner" style="width:65%;background:#E67E22"></div></div>
+      <div class="scale-label">Bâtiments endommagés</div>
+    </div>
+    <div class="scale-row">
+      <div class="scale-num" style="background:#E74C3C">7</div>
+      <div class="scale-bar"><div class="scale-bar-inner" style="width:80%;background:#E74C3C"></div></div>
+      <div class="scale-label">Très destructeur</div>
+    </div>
+    <div class="scale-row">
+      <div class="scale-num" style="background:#C0392B">8+</div>
+      <div class="scale-bar"><div class="scale-bar-inner" style="width:100%;background:linear-gradient(90deg,#C0392B,#FF6B35)"></div></div>
+      <div class="scale-label">Catastrophique</div>
+    </div>
+  </div>
+
+  <div class="def-box" style="margin-top:20px">
+    <strong>🔵 Aléa sismique :</strong><br>
+    La <strong>probabilité</strong> qu'un séisme se produise dans une région. Certaines zones sont plus à risque que d'autres (ex : Japon, Turquie).
+  </div>
+
+  <div class="def-box">
+    <strong>🔵 Risque sismique :</strong><br>
+    Le danger pour les <strong>personnes, les bâtiments et l'économie</strong>. Le risque dépend de l'aléa ET du nombre de personnes qui vivent dans la zone.
+  </div>
+
+  <div class="info-box">
+    <span class="icon">💡</span>
+    <div><strong>Attention !</strong> Un séisme de magnitude 8 dans le désert (aucun habitant) = <strong>aléa fort mais risque faible</strong>. Un séisme de magnitude 5 dans une grande ville mal construite = <strong>risque très élevé</strong> !</div>
+  </div>
+</div>
+```
+
+  </div>
+
+  <!-- À RETENIR -->
+
+  <div class="retenir">
+    <h3>⭐ À retenir — L'essentiel du cours</h3>
+    <ul>
+      <li>Un séisme = vibration du sol causée par une rupture des roches (faille)</li>
+      <li>Le <strong>foyer</strong> est sous la Terre (début du séisme)</li>
+      <li>L'<strong>épicentre</strong> est à la surface, juste au-dessus du foyer</li>
+      <li>Les <strong>ondes sismiques</strong> se propagent depuis le foyer</li>
+      <li>Les conséquences : effondrements, tsunamis, glissements de terrain</li>
+      <li>Les <strong>constructions parasismiques</strong> protègent les habitants</li>
+      <li>La <strong>magnitude</strong> mesure la force du séisme (échelle de Richter)</li>
+      <li><strong>Aléa</strong> = probabilité du séisme • <strong>Risque</strong> = danger pour les personnes</li>
+    </ul>
+  </div>
+
+</main>
+
+<script>
+function toggleFaq(btn) {
+  const answer = btn.nextElementSibling;
+  btn.classList.toggle('open');
+  answer.classList.toggle('open');
+}
+</script>
+
+</body>
+</html>
